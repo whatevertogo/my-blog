@@ -23,15 +23,6 @@ export default defineConfig({
     ],
 
     sidebar: {
-      '/projects/': [
-        {
-          text: '示例项目',
-          items: [
-            { text: '项目介绍', link: '/projects/' },
-            { text: '快速开始', link: '/projects/quickstart' }
-          ]
-        }
-      ],
       '/links/': [
         {
           text: '友链',
