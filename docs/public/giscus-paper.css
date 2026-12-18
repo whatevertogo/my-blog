@@ -1,0 +1,118 @@
+/* Warm Paper & Ink theme for Giscus (whatevertogo/my-blog) */
+main {
+  --primary-default: 179, 128, 77;
+  --bg-default: 240, 236, 225;
+
+  --color-prettylights-syntax-comment: #6e6a63;
+  --color-prettylights-syntax-constant: #0550ae;
+  --color-prettylights-syntax-entity: #6f42c1;
+  --color-prettylights-syntax-storage-modifier-import: #222222;
+  --color-prettylights-syntax-entity-tag: #116329;
+  --color-prettylights-syntax-keyword: #b42318;
+  --color-prettylights-syntax-string: #0a3069;
+  --color-prettylights-syntax-variable: #953800;
+  --color-prettylights-syntax-brackethighlighter-unmatched: #82071e;
+  --color-prettylights-syntax-invalid-illegal-text: #f9f6f0;
+  --color-prettylights-syntax-invalid-illegal-bg: #82071e;
+  --color-prettylights-syntax-carriage-return-text: #f9f6f0;
+  --color-prettylights-syntax-carriage-return-bg: #cf222e;
+  --color-prettylights-syntax-string-regexp: #116329;
+  --color-prettylights-syntax-markup-list: #3b2300;
+  --color-prettylights-syntax-markup-heading: #0550ae;
+  --color-prettylights-syntax-markup-italic: #222222;
+  --color-prettylights-syntax-markup-bold: #222222;
+  --color-prettylights-syntax-markup-deleted-text: #82071e;
+  --color-prettylights-syntax-markup-deleted-bg: #ffebe9;
+  --color-prettylights-syntax-markup-inserted-text: #116329;
+  --color-prettylights-syntax-markup-inserted-bg: #dafbe1;
+  --color-prettylights-syntax-markup-changed-text: #953800;
+  --color-prettylights-syntax-markup-changed-bg: #ffd8b5;
+  --color-prettylights-syntax-markup-ignored-text: #eaeef2;
+  --color-prettylights-syntax-markup-ignored-bg: #0550ae;
+  --color-prettylights-syntax-meta-diff-range: #8250df;
+  --color-prettylights-syntax-brackethighlighter-angle: #55554f;
+  --color-prettylights-syntax-sublimelinter-gutter-mark: #8f8a84;
+  --color-prettylights-syntax-constant-other-reference-link: #0a3069;
+
+  --color-btn-text: #222222;
+  --color-btn-bg: #f0ece1;
+  --color-btn-border: #e6dfcd;
+  --color-btn-shadow: none;
+  --color-btn-inset-shadow: none;
+  --color-btn-hover-bg: #e6dfcd;
+  --color-btn-hover-border: #222222;
+  --color-btn-active-bg: rgba(var(--primary-default), 0.18);
+  --color-btn-active-border: #222222;
+  --color-btn-selected-bg: rgba(var(--primary-default), 0.14);
+
+  --color-btn-primary-text: #f9f6f0;
+  --color-btn-primary-bg: #222222;
+  --color-btn-primary-border: #222222;
+  --color-btn-primary-shadow: none;
+  --color-btn-primary-inset-shadow: none;
+  --color-btn-primary-hover-bg: #3a3a36;
+  --color-btn-primary-hover-border: #3a3a36;
+  --color-btn-primary-selected-bg: #222222;
+  --color-btn-primary-selected-shadow: none;
+  --color-btn-primary-disabled-text: rgba(249, 246, 240, 0.7);
+  --color-btn-primary-disabled-bg: rgba(34, 34, 34, 0.45);
+  --color-btn-primary-disabled-border: rgba(34, 34, 34, 0.35);
+
+  --color-action-list-item-default-hover-bg: rgba(230, 223, 205, 0.55);
+  --color-segmented-control-bg: #f0ece1;
+  --color-segmented-control-button-bg: #f9f6f0;
+  --color-segmented-control-button-selected-border: #e6dfcd;
+
+  --color-fg-default: #222222;
+  --color-fg-muted: #55554f;
+  --color-fg-subtle: #8f8a84;
+
+  --color-canvas-default: #f9f6f0;
+  --color-canvas-overlay: #f9f6f0;
+  --color-canvas-inset: #f3efe4;
+  --color-canvas-subtle: #f0ece1;
+
+  --color-border-default: #e6dfcd;
+  --color-border-muted: #e6dfcd;
+  --color-neutral-muted: rgba(230, 223, 205, 0.6);
+
+  --color-accent-fg: #9a6836;
+  --color-accent-emphasis: #b3804d;
+  --color-accent-muted: rgba(179, 128, 77, 0.4);
+  --color-accent-subtle: rgba(212, 163, 115, 0.14);
+
+  --color-success-fg: #1a7f37;
+  --color-attention-fg: #9a6700;
+  --color-attention-muted: rgba(212, 167, 44, 0.4);
+  --color-attention-subtle: #fff8c5;
+  --color-danger-fg: #cf222e;
+  --color-danger-muted: rgba(255, 129, 130, 0.4);
+  --color-danger-subtle: #ffebe9;
+
+  --color-primer-shadow-inset: none;
+  --color-scale-gray-1: #f0ece1;
+  --color-scale-blue-1: rgba(212, 163, 115, 0.22);
+  --color-social-reaction-bg-hover: var(--color-scale-gray-1);
+  --color-social-reaction-bg-reacted-hover: var(--color-scale-blue-1);
+
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+main .pagination-loader-container {
+  background-image: url(https://github.com/images/modules/pulls/progressive-disclosure-line.svg);
+}
+
+main .gsc-loading-image {
+  background-image: url(https://github.githubassets.com/images/mona-loading-default.gif);
+}
+
+.gsc-comment-box,
+.gsc-comment,
+.gsc-replies,
+.gsc-reply-box,
+.gsc-social-reaction-summary-item,
+.btn,
+.form-control {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}

@@ -3,10 +3,13 @@ import { computed, ref, onMounted, onUnmounted, watch } from 'vue'
 import { useData, useRoute, withBase } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
 import EditorialHome from './components/EditorialHome.vue'
+import GiscusComments from './components/GiscusComments.vue'
+import { usePageViews } from './composables/usePageViews'
 import { data as allPosts } from '../../blog/posts.data.mts'
 
 const { frontmatter, page } = useData()
 const route = useRoute()
+const { pagePv, trackPageView, formatCount } = usePageViews()
 
 function normalizePostKey(urlOrRelPath) {
   return String(urlOrRelPath || '')
@@ -83,6 +86,7 @@ function scrollToTop() {
 
 onMounted(() => {
   updateScrollState()
+  trackPageView(route.path)
   window.addEventListener('scroll', handleScroll, { passive: true })
   window.addEventListener('resize', handleScroll, { passive: true })
 })
@@ -95,8 +99,9 @@ onUnmounted(() => {
 
 watch(
   () => route.path,
-  () => {
+  (nextPath) => {
     requestAnimationFrame(updateScrollState)
+    trackPageView(nextPath)
   },
 )
 </script>
@@ -156,6 +161,10 @@ watch(
               <span class="text-paper-dark">·</span>
               <span class="tabular-nums">{{ wordCountLabel }} · 约 {{ currentPost.readingMinutes }} 分钟</span>
             </template>
+            <template v-if="isBlogPost && pagePv !== null">
+              <span class="text-paper-dark">·</span>
+              <span class="tabular-nums">阅读 {{ formatCount(pagePv) }} 次</span>
+            </template>
           </div>
 
           <h1 class="blog-post-title">{{ frontmatter.title }}</h1>
@@ -197,7 +206,7 @@ watch(
             <div class="text-sm font-serif font-bold text-ink mb-2">
               {{ frontmatter.title }}
             </div>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs text-ink-light pt-2 border-t border-paper-dark/80">
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs text-ink-light pt-2 border-t border-paper-dark/80">
               <div>
                 <div class="text-[10px] uppercase tracking-widest text-ink-faint">Author</div>
                 <div class="text-ink font-medium mt-0.5">whatevertogo</div>
@@ -211,6 +220,12 @@ watch(
                 <div class="text-ink font-medium tabular-nums mt-0.5">{{ wordCountLabel }}</div>
               </div>
               <div>
+                <div class="text-[10px] uppercase tracking-widest text-ink-faint">Views</div>
+                <div class="text-ink font-medium tabular-nums mt-0.5">
+                  {{ pagePv !== null ? `${formatCount(pagePv)} 次` : '—' }}
+                </div>
+              </div>
+              <div class="col-span-2 sm:col-span-1">
                 <div class="text-[10px] uppercase tracking-widest text-ink-faint">License</div>
                 <div class="text-ink font-medium mt-0.5">CC BY-NC-SA 4.0</div>
               </div>
@@ -250,6 +265,12 @@ watch(
               </div>
             </a>
           </nav>
+
+          <!-- Giscus 文章评论区（基于 GitHub Discussions） -->
+          <GiscusComments
+            v-if="frontmatter.comments !== false"
+            :term="currentKey"
+          />
         </footer>
       </template>
     </DefaultTheme.Layout>

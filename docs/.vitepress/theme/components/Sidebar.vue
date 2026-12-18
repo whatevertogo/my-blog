@@ -1,6 +1,9 @@
 <script setup>
 import { ref } from 'vue'
 import { withBase } from 'vitepress'
+import { usePageViews } from '../composables/usePageViews'
+
+const { sitePv, siteUv, formatCount } = usePageViews()
 
 defineProps({
   categories: {
@@ -200,7 +203,7 @@ const selectCategory = (catName) => {
 
         <!-- 底部极简站点统计（借鉴友链博客的统计区块，保持纸墨风格） -->
         <div class="border-t border-paper-dark pt-5 font-sans">
-          <div class="grid grid-cols-2 gap-3 text-left">
+          <div class="grid grid-cols-2 gap-2.5 text-left">
             <div class="border border-paper-dark bg-paper-alt/40 px-3 py-2">
               <div class="text-[10px] uppercase tracking-widest text-ink-faint">Articles</div>
               <div class="font-serif text-lg font-bold text-ink tabular-nums mt-0.5">{{ totalPosts }}</div>
@@ -208,6 +211,14 @@ const selectCategory = (catName) => {
             <div class="border border-paper-dark bg-paper-alt/40 px-3 py-2">
               <div class="text-[10px] uppercase tracking-widest text-ink-faint">Words</div>
               <div class="font-serif text-lg font-bold text-ink tabular-nums mt-0.5">{{ totalWordsLabel }}</div>
+            </div>
+            <div class="border border-paper-dark bg-paper-alt/40 px-3 py-2">
+              <div class="text-[10px] uppercase tracking-widest text-ink-faint">Views</div>
+              <div class="font-serif text-lg font-bold text-ink tabular-nums mt-0.5">{{ formatCount(sitePv) }}</div>
+            </div>
+            <div class="border border-paper-dark bg-paper-alt/40 px-3 py-2">
+              <div class="text-[10px] uppercase tracking-widest text-ink-faint">Visitors</div>
+              <div class="font-serif text-lg font-bold text-ink tabular-nums mt-0.5">{{ formatCount(siteUv) }}</div>
             </div>
           </div>
         </div>

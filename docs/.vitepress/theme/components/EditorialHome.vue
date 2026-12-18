@@ -5,6 +5,9 @@ import { data as realPosts } from '../../../blog/posts.data.mts'
 import Sidebar from './Sidebar.vue'
 import SearchBar from './SearchBar.vue'
 import PostList from './PostList.vue'
+import { usePageViews } from '../composables/usePageViews'
+
+const { sitePv, siteUv, formatCount } = usePageViews()
 
 // === 数据来源：真实 Markdown 数据 ===
 const posts = realPosts.map((post) => ({
@@ -221,7 +224,12 @@ onMounted(() => {
 
       <!-- ===== 极简纸墨页脚 ===== -->
       <footer class="mt-16 pt-6 border-t border-paper-dark flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 font-sans text-xs text-ink-faint tracking-wider">
-        <span>© 2026 whatevertogo · {{ posts.length }} 篇文章 · 累计 {{ totalWordsLabel }} 字</span>
+        <span class="tabular-nums">
+          © 2026 whatevertogo · {{ posts.length }} 篇文章 · 累计 {{ totalWordsLabel }} 字
+          <template v-if="sitePv !== null">
+            · 总阅读 {{ formatCount(sitePv) }} 次<template v-if="siteUv !== null"> · {{ formatCount(siteUv) }} 位访客</template>
+          </template>
+        </span>
         <div class="flex items-center gap-5 uppercase">
           <a :href="withBase('/projects/')" class="hover:text-ink transition-colors no-underline">关于</a>
           <a :href="withBase('/links/mylinks')" class="hover:text-ink transition-colors no-underline">友链</a>
